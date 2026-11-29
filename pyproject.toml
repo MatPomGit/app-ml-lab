@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "app-ml-lab"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Local and SSH experiment runner"
+license = {text = "Apache-2.0"}
+authors = [{name = "Mateusz Pomianek"}]
+
+[project.scripts]
+ml-lab = "ml_lab:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["ml_lab"]
