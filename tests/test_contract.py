@@ -23,7 +23,7 @@ class ContractTests(unittest.TestCase):
         shutil.copytree(
             ROOT, destination, dirs_exist_ok=True,
             ignore=shutil.ignore_patterns(".git", ".venv", ".venv-ci",
-                                          "__pycache__", "site", "outputs"),
+                                          "__pycache__", "build", "outputs"),
         )
         return destination
 
@@ -65,7 +65,7 @@ class ContractTests(unittest.TestCase):
     def test_synthetic_event_without_required_field_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "examples/event.synthetic.json"
+            p = root / "tests/fixtures/event.synthetic.json"
             obj = json.loads(p.read_text(encoding="utf-8"))
             del obj["session_id"]
             p.write_text(json.dumps(obj), encoding="utf-8")
@@ -74,7 +74,7 @@ class ContractTests(unittest.TestCase):
     def test_invalid_timestamp_fails_format_check(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "examples/event.synthetic.json"
+            p = root / "tests/fixtures/event.synthetic.json"
             obj = json.loads(p.read_text(encoding="utf-8"))
             obj["timestamp_utc"] = "not-an-rfc3339-timestamp"
             p.write_text(json.dumps(obj), encoding="utf-8")
@@ -83,7 +83,7 @@ class ContractTests(unittest.TestCase):
     def test_schema_without_properties_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "contracts/events.schema.json"
+            p = root / "config/events.schema.json"
             p.write_text('{"$schema":"https://json-schema.org/draft/2020-12/schema",'
                          '"type":"object"}', encoding="utf-8")
             self.assertIn("CONTRACT: missing properties map", check(root))
@@ -91,7 +91,7 @@ class ContractTests(unittest.TestCase):
     def test_invalid_json_schema_keyword_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "contracts/events.schema.json"
+            p = root / "config/events.schema.json"
             value = json.loads(p.read_text(encoding="utf-8"))
             value["type"] = "not-a-json-schema-type"
             p.write_text(json.dumps(value), encoding="utf-8")
@@ -100,7 +100,7 @@ class ContractTests(unittest.TestCase):
     def test_non_utc_event_timestamp_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "examples/event.synthetic.json"
+            p = root / "tests/fixtures/event.synthetic.json"
             value = json.loads(p.read_text(encoding="utf-8"))
             value["timestamp_utc"] = "2026-11-19T10:00:00+02:00"
             p.write_text(json.dumps(value), encoding="utf-8")
@@ -234,7 +234,7 @@ class ContractTests(unittest.TestCase):
             )
             self.assertEqual(0, result.returncode, result.stderr)
             event = json.loads(out.read_text(encoding="utf-8"))
-            schema = json.loads((ROOT / "contracts/events.schema.json").read_text(encoding="utf-8"))
+            schema = json.loads((ROOT / "config/events.schema.json").read_text(encoding="utf-8"))
             Draft202012Validator(schema, format_checker=FormatChecker()).validate(event)
             self.assertEqual("synthetic", event["quality"])
 
@@ -247,7 +247,7 @@ class ContractTests(unittest.TestCase):
             initialise(*args)
             first = {p: (root / p).read_bytes() for p in (
                 "README.md", "CITATION.cff", "PROJECT_STATE.yaml", "config/component.json",
-                "mkdocs.yml", "pages/index.md"
+                "mkdocs.yml", "site/index.md"
             )}
             initialise(*args)
             self.assertEqual(first, {p: (root / p).read_bytes() for p in first})
@@ -256,7 +256,7 @@ class ContractTests(unittest.TestCase):
                 json.loads((root / "config/component.json").read_text())["release_status"])
             self.assertEqual("App E4 Fixture", yaml.safe_load(
                 (root / "mkdocs.yml").read_text())["site_name"])
-            self.assertTrue((root / "pages/index.md").read_text(
+            self.assertTrue((root / "site/index.md").read_text(
                 encoding="utf-8").startswith("# App E4 Fixture"))
 
     def test_initializer_rollback_after_partial_replace_failure(self):
@@ -267,7 +267,7 @@ class ContractTests(unittest.TestCase):
             root = self.uninitialised_fixture(Path(tmp))
             paths = (
                 "config/component.json", "PROJECT_STATE.yaml", "CITATION.cff",
-                "README.md", "mkdocs.yml", "pages/index.md",
+                "README.md", "mkdocs.yml", "site/index.md",
             )
             before = {name: (root / name).read_bytes() for name in paths}
             args = (root, "app-e4-rollback", "App Rollback", "Mateusz Pomianek",
@@ -386,7 +386,7 @@ class ContractTests(unittest.TestCase):
     def test_boolean_schema_version_rejected_without_exception(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = self.fixture(Path(tmp))
-            p = root / "contracts/events.schema.json"
+            p = root / "config/events.schema.json"
             obj = json.loads(p.read_text(encoding="utf-8"))
             obj["properties"]["schema_version"] = False
             p.write_text(json.dumps(obj), encoding="utf-8")
@@ -424,7 +424,7 @@ class ContractTests(unittest.TestCase):
         from init_app import initialise
         with tempfile.TemporaryDirectory() as tmp:
             root = self.uninitialised_fixture(Path(tmp))
-            before = (root / "pages/index.md").read_bytes()
+            before = (root / "site/index.md").read_bytes()
             for title in ("<script>alert(1)</script>", "A [link](https://x.test)",
                           "A ![image](https://x.test)", "Markdown *emphasis*",
                           "Bad " + chr(96) + "code" + chr(96), "X javascript:alert(1)"):
@@ -433,7 +433,7 @@ class ContractTests(unittest.TestCase):
                         initialise(root, "app-fixture", title, "Mateusz Pomianek",
                                    "https://github.com/MatPomGit/app-fixture",
                                    "desktop", "Python 3.12")
-                    self.assertEqual(before, (root / "pages/index.md").read_bytes())
+                    self.assertEqual(before, (root / "site/index.md").read_bytes())
 
     def test_initializer_rejects_multiline_title_without_writing(self):
         from init_app import initialise
