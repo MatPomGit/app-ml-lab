@@ -81,3 +81,6 @@ Preferuj minimalne API, intuicyjną obsługę i proste wartości domyślne. Nie 
 
 ## Struktura KISS
 Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i dane syntetyczne: `tests/`, skrypty: `scripts/`, konfiguracja i kontrakty: `config/`, dokumentacja i profile: `docs/`, źródła witryny: `site/`, wynik: `build/site/` (ignorowany). Nie twórz pustych katalogów ani osobnych archiwów audytów. Zachowuj tylko potrzebne profile w projektach pochodnych.
+
+## GUI (KISS)
+Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
