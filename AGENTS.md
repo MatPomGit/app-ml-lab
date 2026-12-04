@@ -84,3 +84,5 @@ Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i 
 
 ## GUI (KISS)
 Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
+
+Storage: obowiązuje [polityka Actions](.github/ACTIONS_POLICY.md), w tym limit 5 nowych plików na PR.
