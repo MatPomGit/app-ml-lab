@@ -85,6 +85,4 @@ Twórz katalogi wyłącznie dla rzeczywistych artefaktów. Kod: `src/`, testy i 
 ## GUI (KISS)
 Jeśli GUI jest potrzebne, twórz prosty, surowy interfejs: standardowe kontrolki, neutralne kolory, zwarty układ i czytelne statusy/logi. Okno desktopowe domyślnie ok. 760×530 px (wzorzec AutoCzat), skalowalne; bez wymuszonej maksymalizacji, ozdobników i nadmiaru paneli. Dopasuj rozmiar do zadania, DPI i dostępności; nie blokuj uzasadnionych wyjątków.
 
-## Polityka przechowywania danych (v1.0.1)
-
-Zero-spend. Aktualizuj istniejące pliki; maks. 5 nowych śledzonych plików na PR bez osobnej zgody. Nie commituj buildów, cache, logów, zrzutów, duplikatów ani tymczasowych wyników. Zachowuj źródła i dowody naukowe; duże lub chronione dane w zatwierdzonym magazynie lokalnym, bez automatycznego usuwania. Domyślnie zakaz uploadu Actions artifacts, cache, release assets oraz zrzutów/filmów/trace Playwright. Wyjątki wymagają odrębnej zgody na konkretny run po potwierdzeniu salda poniżej 75%, retencji 1 dzień i limitu 10 MiB łącznie; Pages 50 MiB, instalatory 100 MiB wyłącznie po osobnej zgodzie. Nieznane saldo blokuje upload. Nie duplikuj Release i Actions artifact. Walidator odrzuca standardowe operacje uploadu/cache; wyjątek wymaga jawnego przeglądu i aktualizacji walidatora. Skan statyczny nie zastępuje kontroli skryptów i rozliczeń. Raportuj liczbę nowych plików i wyjątki.
+Storage: obowiązuje [polityka Actions](.github/ACTIONS_POLICY.md), w tym limit 5 nowych plików na PR.
